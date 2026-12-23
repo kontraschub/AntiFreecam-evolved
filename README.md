@@ -27,26 +27,20 @@ This project is based on the original idea and functionality of Kesuaheli's `Ant
 
 ## Status
 
-- Release build: `1.2.3+mc26.3`.
-- Camera Tweaks 1.11.2 integration covers freecam movement, activation, saved cameras, and the optional render-distance limit.
-- Automated in-world Camera Tweaks tests and client startup without Camera Tweaks pass.
-- Updated for the final Minecraft Java Edition 26.3 release.
-- Freecam 1.5.0-alpha.0 uses the supported `ModConfigImpl.ignoreCollisionWith` integration.
-- Gradle build and client startup pass. A runtime smoke test verifies collision enforcement for stone, glass, and bedrock, including restoration after enforcement is reset.
-- Existing server handshake, singleplayer collision enforcement, and optional render-distance limit retained.
-- Dedicated-server initialization and default configuration creation pass. An in-world multiplayer test is still outstanding.
-- WI Freecam integration retained; runtime compatibility with a WI Freecam build for 26.3 has not been verified.
+- Build `1.2.3+mc26.4.1` targets Minecraft Java Edition 26.4.1 only.
+- Automated Camera Tweaks collision and render-distance tests passed in a local world. The client also started without Camera Tweaks.
+- The dedicated server loaded the mod and created its default configuration before the EULA check.
+- Multiplayer, Freecam, WI Freecam and Yannis' FreeCam remain untested on this version.
 
 ## Target Platform
 
-- Minecraft Java Edition: 26.3
+- Minecraft Java Edition: 26.4.1
 - Mod loader: Fabric
-- Fabric Loader: 0.19.5 or newer
-- Fabric API: 0.160.5+26.3
-- Freecam: 1.5.0-alpha.0 for Minecraft 26.3 (optional)
-- Camera Tweaks: 1.11.2 for Minecraft 26.3 (optional; requires YACL)
+- Fabric Loader: 0.20.1 or newer
+- Fabric API: 0.170.1+26.4.1
+- Camera Tweaks: 1.11.3b-26.4 (optional, tested with YACL 3.9.12+26.4-fabric)
 - Java: 25 or newer
-- Build tools: Gradle 9.5.0 and Fabric Loom 1.17.21
+- Build tools: Gradle 9.9.4 and Fabric Loom 1.20.2
 
 ## Workflow
 
@@ -86,7 +80,7 @@ Set `limitFreecamToRenderDistance` to `true` and restart the server to keep supp
 .\gradlew.bat build
 ```
 
-The installable artifact is `build/libs/antifreecam-evolved-1.2.3+mc26.3.jar`. Install it on the server and all connecting clients, together with Fabric API for Minecraft 26.3. Install Freecam or Camera Tweaks separately on clients that need it. Do not install the `-sources.jar` file.
+The installable artifact is `build/libs/antifreecam-evolved-1.2.3+mc26.4.1.jar`. Install it on the server and all connecting clients, together with Fabric API for Minecraft 26.4.1. Install Freecam or Camera Tweaks separately on clients that need it. Do not install the `-sources.jar` file.
 
 ## Camera Tweaks verification
 
@@ -100,8 +94,6 @@ Run the opt-in client game test in its isolated world and game directory:
 ```
 
 The first command downloads Camera Tweaks and YACL for verification only. It checks saved camera collisions against stone, glass, and bedrock, activation from third-person and saved views, interpolation, high-speed movement, enforcement reset, and the render-distance limit with camera or player movement enabled. The second checks startup without Camera Tweaks. Test code and dependencies are not included in release jars.
-
-This build targets the final 26.3 release. It does not accept the earlier 26.3 snapshots or release candidates.
 
 ## Publish to CurseForge
 

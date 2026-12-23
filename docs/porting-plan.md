@@ -25,12 +25,12 @@ The old mod functionality is carried over to `AntiFreecam evolved` as closely as
 | Topic | Value |
 | --- | --- |
 | Game / application | Minecraft Java Edition |
-| Version | 26.3 (final release) |
+| Version | 26.4.1 (final release) |
 | Modding framework | Fabric |
 | Programming language | Java 25 |
-| Build system | Gradle 9.5.0 with Fabric Loom 1.17.21 |
-| Fabric Loader | 0.19.5 |
-| Fabric API | 0.160.5+26.3 |
+| Build system | Gradle 9.9.4 with Fabric Loom 1.20.2 |
+| Fabric Loader | 0.20.1 |
+| Fabric API | 0.170.1+26.4.1 |
 
 ## Function Matrix
 
@@ -46,23 +46,18 @@ The old mod functionality is carried over to `AntiFreecam evolved` as closely as
 | WI Freecam collision enforcement | not available | Mixin applies Minecraft block collision handling to WI Freecam camera movement | ported | Enabled by the server setting or automatically in singleplayer |
 | Data generator | Client data generator exists | not carried over | open | No functional contribution to the old behavior identified |
 
-## Open Points
-
-- Run an in-world multiplayer test with Minecraft 26.3 and Freecam 1.5.0-alpha.0, including the optional render-distance limit.
-- Verify WI Freecam when a compatible build for Minecraft 26.3 is available.
-- Decide whether the data generator from the old mod is still needed.
-
-## Verification
+## Verification for 26.4.1
 
 | Check | Result |
 | --- | --- |
-| Gradle build | passed against Minecraft 26.3 |
-| Artifact | `build/libs/antifreecam-evolved-1.2.1+mc26.3.jar` |
-| Freecam API inspection | verified `ModConfigImpl.ignoreCollisionWith(Block)` and the `FreeCamera` entity in the published 1.5.0-alpha.0 JAR |
-| Client startup | passed with Minecraft 26.3, Fabric Loader 0.19.5, Fabric API 0.160.5+26.3, and Freecam 1.5.0-alpha.0 |
-| Collision runtime smoke test | passed: stone, glass, and bedrock respect Freecam settings when enforcement is off, return `false` from `ignoreCollisionWith` when enforcement is on, and restore Freecam behavior after reset |
-| Dedicated-server initialization | passed: mod loaded and default configuration created; server stopped at the EULA check before world startup |
-| In-world multiplayer / render-distance behavior | not tested for this release |
-| WI Freecam runtime | not tested for this release |
+| Gradle build | Passed with Java 25 |
+| Artifact | `build/libs/antifreecam-evolved-1.2.3+mc26.4.1.jar` |
+| Camera Tweaks 1.11.3b-26.4 | Passed the in-world collision and render-distance tests |
+| Client without Camera Tweaks | Passed startup |
+| Dedicated server | Loaded the mod and created the default config before the EULA check |
 
-The temporary verification mod is kept outside the release artifact. Local test sources and logs are in the ignored `build/verification/` directory. The collision smoke test checks the actual Mixin-transformed Freecam configuration during client startup; it does not simulate camera movement in a world.
+## Open Points
+
+- Verify multiplayer enforcement and the optional render-distance limit.
+- Test Freecam, WI Freecam and Yannis' FreeCam with compatible releases.
+- Decide whether the data generator from the old mod is still needed.

@@ -43,7 +43,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     // Optional integration: available to the compiler, never bundled or required at runtime.
-    compileOnly('maven.modrinth:cameratweaks:1.11.2-26.3') { transitive = false }
+    compileOnly('maven.modrinth:cameratweaks:1.11.3b-26.4') { transitive = false }
 }
 
 def localEnvFile = file(".env.local")

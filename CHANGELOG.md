@@ -1,3 +1,9 @@
+# AntiFreecam evolved 1.2.3+mc26.4.1
+
+- Port the client and dedicated server to Minecraft Java Edition 26.4.1.
+- Update Fabric Loader to 0.20.1 and Fabric API to 0.170.1+26.4.1.
+- Update the optional Camera Tweaks integration dependency to 1.11.3b.
+
 # AntiFreecam evolved 1.2.3+mc26.3
 
 - Add collision enforcement for Yannis' FreeCam during flight, tripod recalls, and in F6 follow mode.
